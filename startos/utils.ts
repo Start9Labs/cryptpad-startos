@@ -2,13 +2,7 @@ import { decreeLog } from './fileModels/decreeLog'
 import { parseSetupState } from './setupState'
 
 /**
- * Constants extracted from upstream's config/infra.example.js at tag 2026.10.2.
- * Re-verify if you bump CryptPad version:
- *   https://github.com/cryptpad/cryptpad/blob/2026.10.2/config/infra.example.js
- *
- * The point of these constants is to make every "magic number" in the wrapper
- * traceable to a specific upstream commit so a future maintainer can grep for
- * the constant name and find both the StartOS-side use and the upstream source.
+ * Constants mirrored from upstream's config/infra.example.js.
  */
 
 /** public.httpPort — main HTTP listener; the StartOS edge proxy targets this. */
@@ -29,7 +23,7 @@ export const UPSTREAM_INSTALL_METHOD = 'docker' as const
  *  Docker only when CPAD_MAIN_DOMAIN is set, which we don't pass. */
 export const UPSTREAM_HTTP_ADDRESS = '0.0.0.0' as const
 
-/** CryptPad's container user — upstream Dockerfile@2026.10.2:
+/** CryptPad's container user — upstream Dockerfile:
  *    groupadd cryptpad -g 4001 && useradd cryptpad -u 4001 -g 4001
  *  Any file or directory on the `main` volume that CryptPad needs to read
  *  or write must be chown'd to this UID/GID. The StartOS service runtime

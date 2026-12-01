@@ -14,8 +14,7 @@
  *
  * # Decree shape
  *
- * Verified against `cryptpad-server@1.0.8` (the server CryptPad 2026.10.2
- * ships) — the token is 32 random bytes as 64 hex characters, emitted as:
+ * Per `cryptpad-server` `build/storage.js`, the token is 32 random bytes as 64 hex characters, emitted as:
  *
  *     ["ADD_INSTALL_TOKEN", [token], "", +new Date()]
  *

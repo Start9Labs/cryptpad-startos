@@ -29,11 +29,12 @@ curl -s https://hub.docker.com/v2/repositories/cryptpad/cryptpad/tags/version-<X
 ## Applying the bump
 
 1. `Dockerfile` — edit the `FROM cryptpad/cryptpad:version-X.Y.Z` line.
-2. **Re-verify the pinned upstream claims.** This is the part that silently rots. Several files
-   cite upstream source at a specific tag (`@2026.10.0`) and encode assumptions about it. Check
-   each against the new tag and update the marker. Since 2026.10.0 the server itself is the
-   separate `cryptpad-server` npm package (version pinned in upstream's `package-lock.json`); its
-   published `build/*.js` bundles are what to read, cited as `cryptpad-server@<version>`:
+2. **Re-verify the upstream claims.** This is the part that silently rots. Comments across
+   `Dockerfile` and `startos/` cite upstream files and encode assumptions about them; check each
+   row below against the new tag. The server itself is the separate `cryptpad-server` npm package
+   (version pinned in upstream's `package-lock.json`); its published `build/*.js` bundles are what
+   to read. Then update the line after the table — it is the only place the version is recorded,
+   so source comments name files, never a version:
 
    | What to check | Upstream file | Why it matters |
    |---|---|---|
@@ -49,5 +50,4 @@ curl -s https://hub.docker.com/v2/repositories/cryptpad/cryptpad/tags/version-<X
    | The IIFE module-factory wrapper | `customize.dist/application_config.js` | `writeLoginSalt.ts` reproduces this shape verbatim; a mismatch throws in the browser and hangs the SPA |
    | Port defaults, `installMethod`, `httpHost`, and every path key | `config/config.example.js`, `config/infra.example.js` | `startos/utils.ts` and `startos/cryptpadConfig.ts` |
 
-3. Update the `@<version>` markers in comments across `Dockerfile`, `startos/utils.ts`,
-   `startos/cryptpadConfig.ts`, `startos/setupState.ts`, `startos/main.ts`, `startos/interfaces.ts`.
+   Last verified against CryptPad `2026.10.2` / `cryptpad-server` `1.0.8`.
