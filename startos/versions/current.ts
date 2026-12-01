@@ -1,38 +1,38 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '2026.10.1:0',
+  version: '2026.10.2:0',
   releaseNotes: {
-    en_US: `Updated CryptPad to 2026.10.1, which includes security fixes.
+    en_US: `Updated CryptPad to 2026.10.2, which includes security fixes.
 
-- Deleting a team or account no longer hangs on an endless spinner.
-- Uploaded files can be shared with teams.
+- Cleaning up inactive data no longer removes office documents that are still in use.
+- The checkup page reports correctly again.
 
-[Full upstream release notes](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.1)`,
-    es_ES: `Actualiza CryptPad a 2026.10.1, que incluye correcciones de seguridad.
+[Full upstream release notes](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.2)`,
+    es_ES: `Actualiza CryptPad a 2026.10.2, que incluye correcciones de seguridad.
 
-- Eliminar un equipo o una cuenta ya no se queda cargando indefinidamente.
-- Los archivos subidos se pueden compartir con equipos.
+- La limpieza de datos inactivos ya no elimina documentos de oficina que siguen en uso.
+- La página de comprobación vuelve a mostrar resultados correctos.
 
-[Notas completas de la versión original](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.1)`,
-    de_DE: `Aktualisiert CryptPad auf 2026.10.1, mit Sicherheitskorrekturen.
+[Notas completas de la versión original](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.2)`,
+    de_DE: `Aktualisiert CryptPad auf 2026.10.2, mit Sicherheitskorrekturen.
 
-- Das Löschen eines Teams oder Kontos bleibt nicht mehr in einer endlosen Ladeanzeige hängen.
-- Hochgeladene Dateien lassen sich mit Teams teilen.
+- Das Bereinigen inaktiver Daten entfernt keine Office-Dokumente mehr, die noch verwendet werden.
+- Die Prüfseite zeigt wieder korrekte Ergebnisse an.
 
-[Vollständige Upstream-Versionshinweise](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.1)`,
-    pl_PL: `Aktualizuje CryptPad do 2026.10.1, z poprawkami bezpieczeństwa.
+[Vollständige Upstream-Versionshinweise](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.2)`,
+    pl_PL: `Aktualizuje CryptPad do 2026.10.2, z poprawkami bezpieczeństwa.
 
-- Usuwanie zespołu lub konta nie zawiesza się już na niekończącym się wskaźniku ładowania.
-- Przesłane pliki można udostępniać zespołom.
+- Czyszczenie nieaktywnych danych nie usuwa już dokumentów biurowych, które są nadal używane.
+- Strona kontrolna ponownie wyświetla poprawne wyniki.
 
-[Pełne informacje o wydaniu upstream](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.1)`,
-    fr_FR: `Met à jour CryptPad vers 2026.10.1, qui comprend des correctifs de sécurité.
+[Pełne informacje o wydaniu upstream](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.2)`,
+    fr_FR: `Met à jour CryptPad vers 2026.10.2, qui comprend des correctifs de sécurité.
 
-- La suppression d'une équipe ou d'un compte ne reste plus bloquée sur un indicateur de chargement sans fin.
-- Les fichiers téléversés peuvent être partagés avec les équipes.
+- Le nettoyage des données inactives ne supprime plus les documents bureautiques encore utilisés.
+- La page de vérification affiche de nouveau des résultats corrects.
 
-[Notes de version complètes en amont](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.1)`,
+[Notes de version complètes en amont](https://github.com/cryptpad/cryptpad/releases/tag/2026.10.2)`,
   },
   migrations: {
     up: async ({ effects }) => {},
