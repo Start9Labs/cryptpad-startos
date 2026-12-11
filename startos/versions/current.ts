@@ -1,13 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '2026.10.2:1',
+  version: '2026.10.2:2',
   releaseNotes: {
-    en_US: 'Maintenance release with no user-visible changes.',
-    es_ES: 'Versión de mantenimiento sin cambios visibles para el usuario.',
-    de_DE: 'Wartungsversion ohne für Nutzer sichtbare Änderungen.',
-    pl_PL: 'Wydanie konserwacyjne bez zmian widocznych dla użytkownika.',
-    fr_FR: 'Version de maintenance sans changement visible pour l’utilisateur.',
+    en_US:
+      'The Web Interface health check reports CryptPad ready only once its server answers successfully.',
+    es_ES:
+      'La comprobación de estado de la interfaz web indica que CryptPad está listo solo cuando su servidor responde correctamente.',
+    de_DE:
+      'Die Statusprüfung der Weboberfläche meldet CryptPad erst dann als bereit, wenn sein Server erfolgreich antwortet.',
+    pl_PL:
+      'Kontrola stanu interfejsu WWW zgłasza gotowość CryptPad dopiero wtedy, gdy jego serwer odpowiada poprawnie.',
+    fr_FR:
+      'La vérification d’état de l’interface web n’indique CryptPad prêt qu’une fois que son serveur répond correctement.',
   },
   migrations: {
     up: async ({ effects }) => {},
