@@ -121,19 +121,19 @@ export const main = sdk.setupMain(async ({ effects }) => {
     { imageId: 'cryptpad' },
     sdk.Mounts.of()
       .mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: null,
         mountpoint: '/data',
         readonly: false,
       })
       .mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: 'customize',
         mountpoint: '/cryptpad/customize',
         readonly: false,
       })
       .mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: 'onlyoffice-conf',
         mountpoint: '/cryptpad/onlyoffice-conf',
         readonly: false,
@@ -186,11 +186,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
       // Stronger than checkPortListening (port can be open before app is
       // serving) and stronger than bare / (which can 200 from a half-
       // initialized server).
-      fn: () =>
+      fn: (signal) =>
         sdk.healthCheck.checkWebUrl(
           effects,
           `http://localhost:${uiPort}/api/config`,
           {
+            signal,
             successMessage: i18n('CryptPad is ready'),
             errorMessage: i18n('CryptPad is not ready'),
           },
