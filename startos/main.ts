@@ -192,6 +192,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
           `http://localhost:${uiPort}/api/config`,
           {
             signal,
+            accept: (response) => response.status === 200,
             successMessage: i18n('CryptPad is ready'),
             errorMessage: i18n('CryptPad is not ready'),
           },
