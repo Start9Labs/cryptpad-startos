@@ -10,7 +10,11 @@
 # http.worker: httpServer.on("upgrade", wsProxyUpgrade)). Those internal
 # ports, set in the generated infra.js, must NEVER be bound externally.
 
-FROM cryptpad/cryptpad:version-2026.10.2
+# Overlay a newer Node from the same major and distro release.
+ARG NODE_OVERLAY_VERSION=26.15.1
+FROM node:${NODE_OVERLAY_VERSION}-trixie-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b AS node
+
+FROM cryptpad/cryptpad:version-2026.10.2@sha256:b6755f9337ffbf84636ab76031362896547ade43cab5c56023132b592d9486e7
 
 # Bake the office editors (Document / Sheet / Presentation, Euro-Office based) into the image
 # at build time so users don't pay a 10–15 minute first-start download.
@@ -35,6 +39,10 @@ FROM cryptpad/cryptpad:version-2026.10.2
 # the (license-header) curl. Documented in
 # README "Building from Source".
 USER root
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+ARG NODE_OVERLAY_VERSION
+ENV NODE_VERSION=$NODE_OVERLAY_VERSION
+RUN [ "$(node --version)" = "v$NODE_VERSION" ]
 RUN ./install-office.sh --accept-license --trust-repository
 
 # Restore the unprivileged runtime user (UID/GID 4001) the upstream

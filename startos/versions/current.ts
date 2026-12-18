@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '2026.10.2:2',
+  version: '2026.10.2:3',
   releaseNotes: {
     en_US:
-      'The Web Interface health check reports CryptPad ready only once its server answers successfully.',
+      'Updates Node.js to 26.15.1, fixing CVE-2026-143945 and the issues in the December 9, 2026 Node.js security release.',
     es_ES:
-      'La comprobación de estado de la interfaz web indica que CryptPad está listo solo cuando su servidor responde correctamente.',
+      'Actualiza Node.js a 26.15.1, corrigiendo CVE-2026-143945 y los problemas de la versión de seguridad de Node.js del 9 de diciembre de 2026.',
     de_DE:
-      'Die Statusprüfung der Weboberfläche meldet CryptPad erst dann als bereit, wenn sein Server erfolgreich antwortet.',
+      'Aktualisiert Node.js auf 26.15.1 und behebt CVE-2026-143945 sowie die Probleme aus dem Node.js-Sicherheitsrelease vom 9. Dezember 2026.',
     pl_PL:
-      'Kontrola stanu interfejsu WWW zgłasza gotowość CryptPad dopiero wtedy, gdy jego serwer odpowiada poprawnie.',
+      'Aktualizuje Node.js do 26.15.1, usuwając CVE-2026-143945 oraz problemy z wydania bezpieczeństwa Node.js z 9 grudnia 2026 r.',
     fr_FR:
-      'La vérification d’état de l’interface web n’indique CryptPad prêt qu’une fois que son serveur répond correctement.',
+      'Met à jour Node.js vers 26.15.1, corrigeant CVE-2026-143945 et les problèmes de la version de sécurité de Node.js du 9 décembre 2026.',
   },
   migrations: {
     up: async ({ effects }) => {},
