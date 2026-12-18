@@ -29,7 +29,11 @@ curl -s https://hub.docker.com/v2/repositories/cryptpad/cryptpad/tags/version-<X
 ## Applying the bump
 
 1. `Dockerfile` — edit the `FROM cryptpad/cryptpad:version-X.Y.Z` line.
-2. **Re-verify the upstream claims.** This is the part that silently rots. Comments across
+2. `Dockerfile` — check the new tag's Node: `docker run --rm --entrypoint node cryptpad/cryptpad:version-<X.Y.Z> --version`.
+   If it is at or above the `node` stage's version, delete that stage, its `COPY`, `ENV NODE_VERSION`
+   and the `node --version` assertion. Otherwise keep the overlay, and if the new tag changes
+   upstream's Debian release, switch the `node` stage to the matching variant and re-pin its digest.
+3. **Re-verify the upstream claims.** This is the part that silently rots. Comments across
    `Dockerfile` and `startos/` cite upstream files and encode assumptions about them; check each
    row below against the new tag. The server itself is the separate `cryptpad-server` npm package
    (version pinned in upstream's `package-lock.json`); its published `build/*.js` bundles are what
