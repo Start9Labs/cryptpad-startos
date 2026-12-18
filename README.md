@@ -48,7 +48,7 @@ One image, built here from a Dockerfile that layers onto upstream's, and one sub
 | ------------- | -------------------------------------------------- |
 | `cryptpad-sub` | The `primary` daemon — the one to `attach` to |
 
-The Dockerfile replaces upstream's `/usr/local/bin/node` with the official `node` image's binary, pinned by tag and digest, when upstream's Node lags a Node.js security release; the build fails unless `node --version` matches the pinned version. It then runs `install-office.sh`, baking the Document / Sheet / Presentation editors (Euro-Office based) into the image so they are available the moment the service starts. Upstream fetches them on first use instead, which costs the user a ten-to-fifteen minute wait the first time they open an office document.
+The Dockerfile replaces upstream's `/usr/local/bin/node` with a patched binary from the official `node` image. Both images are pinned by tag and digest, and the build fails unless `node --version` matches the expected version. It then runs `install-office.sh`, baking the Document / Sheet / Presentation editors (Euro-Office based) into the image so they are available the moment the service starts. Upstream fetches them on first use instead, which costs the user a ten-to-fifteen minute wait the first time they open an office document.
 
 The container runs upstream's entrypoint against `config/config.js` and `config/infra.js` files this package has already written. The entrypoint copies an example only where one is missing, so the files existing is what keeps configuration StartOS-managed end to end. No `CPAD_*` environment variables are passed: `CPAD_MAIN_DOMAIN` would make the server rebind its internal nodes to `0.0.0.0`.
 

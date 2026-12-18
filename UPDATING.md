@@ -1,6 +1,6 @@
 # Updating the upstream version
 
-Upstream is the official **`cryptpad/cryptpad`** Docker image, pinned by tag.
+Upstream is the official **`cryptpad/cryptpad`** Docker image, pinned by tag and multi-arch digest.
 
 The pin lives in **`Dockerfile`**, not in `startos/manifest/index.ts` — the manifest declares
 `source: { dockerBuild: {} }` because this package builds a thin layer on top of upstream (it
@@ -19,20 +19,21 @@ Two tag-format quirks:
 - The Docker tag **does** carry a `version-` prefix — release `2026.10.0` publishes as
   `cryptpad/cryptpad:version-2026.10.0`.
 
-Confirm the tag publishes both architectures the manifest declares (`x86_64`, `aarch64`):
+Get the image index digest and confirm both manifest architectures (`amd64`, `arm64`):
 
 ```bash
-curl -s https://hub.docker.com/v2/repositories/cryptpad/cryptpad/tags/version-<X.Y.Z> \
-  | python3 -c "import sys,json;[print(i['architecture']) for i in json.load(sys.stdin)['images']]"
+curl -fsS 'https://hub.docker.com/v2/repositories/cryptpad/cryptpad/tags/version-<X.Y.Z>' \
+  | jq -r '.digest, (.images[] | select(.os == "linux") | .architecture)'
 ```
 
 ## Applying the bump
 
-1. `Dockerfile` — edit the `FROM cryptpad/cryptpad:version-X.Y.Z` line.
-2. `Dockerfile` — check the new tag's Node: `docker run --rm --entrypoint node cryptpad/cryptpad:version-<X.Y.Z> --version`.
-   If it is at or above the `node` stage's version, delete that stage, its `COPY`, `ENV NODE_VERSION`
-   and the `node --version` assertion. Otherwise keep the overlay, and if the new tag changes
-   upstream's Debian release, switch the `node` stage to the matching variant and re-pin its digest.
+1. `Dockerfile` — update the `FROM cryptpad/cryptpad` tag and index digest together.
+2. Check Node in the exact pinned image: `docker run --rm --entrypoint node 'cryptpad/cryptpad:version-<X.Y.Z>@sha256:<digest>' --version`.
+   If upstream's Node is not affected or already includes the security fixes, remove the `node` stage,
+   its `COPY`, both `ARG NODE_OVERLAY_VERSION` declarations, `ENV NODE_VERSION`, and the version assertion.
+   If an overlay is still needed, use a newer fixed Node on the same major and distro release as upstream.
+   Update `NODE_OVERLAY_VERSION`, the image variant, and its verified multi-arch digest as needed.
 3. **Re-verify the upstream claims.** This is the part that silently rots. Comments across
    `Dockerfile` and `startos/` cite upstream files and encode assumptions about them; check each
    row below against the new tag. The server itself is the separate `cryptpad-server` npm package
